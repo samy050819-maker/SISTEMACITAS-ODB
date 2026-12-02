@@ -580,7 +580,7 @@ CREATE OR REPLACE PACKAGE SISTEMACITASMEDICAS.PKG_CITAS AS
 
     PROCEDURE prc_calcular_cupos_bloque(
         p_id_agenda         IN  NUMBER,
-        p_duracion_min      IN  NUMBER DEFAULT 60,
+        p_duracion_min      IN  NUMBER DEFAULT 90,
         p_total_cupos       OUT NUMBER,
         p_cupos_disponibles OUT NUMBER
     );
@@ -588,7 +588,7 @@ CREATE OR REPLACE PACKAGE SISTEMACITASMEDICAS.PKG_CITAS AS
     PROCEDURE prc_obtener_horarios_disponibles(
         p_id_medico    IN  NUMBER,
         p_fecha        IN  DATE,
-        p_duracion_min IN  NUMBER DEFAULT 60,
+        p_duracion_min IN  NUMBER DEFAULT 90,
         p_cursor       OUT SYS_REFCURSOR
     );
 
@@ -618,7 +618,7 @@ CREATE OR REPLACE PACKAGE BODY SISTEMACITASMEDICAS.PKG_CITAS AS
         v_solapamientos NUMBER;
         v_id_cita       NUMBER(8);
     BEGIN
-        v_fin := NVL(p_fecha_hora_fin, p_fecha_hora_inicio + INTERVAL '1' HOUR);
+        v_fin := NVL(p_fecha_hora_fin, p_fecha_hora_inicio + INTERVAL '90' MINUTE);
 
         IF v_fin <= p_fecha_hora_inicio THEN
             RAISE_APPLICATION_ERROR(-20004, 'ERROR: La hora de fin debe ser posterior a la hora de inicio.');
@@ -938,7 +938,7 @@ CREATE OR REPLACE PACKAGE BODY SISTEMACITASMEDICAS.PKG_CITAS AS
 
     PROCEDURE prc_calcular_cupos_bloque(
         p_id_agenda         IN  NUMBER,
-        p_duracion_min      IN  NUMBER DEFAULT 60,
+        p_duracion_min      IN  NUMBER DEFAULT 90,
         p_total_cupos       OUT NUMBER,
         p_cupos_disponibles OUT NUMBER
     ) IS
@@ -1001,7 +1001,7 @@ CREATE OR REPLACE PACKAGE BODY SISTEMACITASMEDICAS.PKG_CITAS AS
     PROCEDURE prc_obtener_horarios_disponibles(
         p_id_medico    IN  NUMBER,
         p_fecha        IN  DATE,
-        p_duracion_min IN  NUMBER DEFAULT 60,
+        p_duracion_min IN  NUMBER DEFAULT 90,
         p_cursor       OUT SYS_REFCURSOR
     ) IS
     BEGIN
